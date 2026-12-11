@@ -1,3 +1,5 @@
+
+![Architecture Diagram](./PIPELINE_UBER.jpg)
 # Real-Time Rideshare Analytics Platform
 ### End-to-End Data Engineering on Azure + Databricks
 
