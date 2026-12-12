@@ -1,0 +1,21 @@
+[project]
+name = "cab-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sahilmurti07", email = "sahilmurti18@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "faker>=40.38.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.scripts]
+cab-project = "cab_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"

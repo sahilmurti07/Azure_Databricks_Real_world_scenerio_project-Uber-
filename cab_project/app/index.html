@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ride Booking</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+
+            border-radius: 12px;
+
+            text-align: center;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+            width: 350px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #000;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        #result {
+
+            margin-top: 20px;
+
+            text-align: left;
+
+            font-size: 14px;
+
+            white-space: pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <h1>Ride Booking</h1>
+
+        <button onclick="bookRide()">
+            BOOK RIDE
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+
+    <script>
+
+        async function bookRide() {
+
+            const result = document.getElementById("result");
+
+            result.innerText = "Booking ride...";
+
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:8000/generate-ride",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            event_type: "ride_booked"
+                        })
+                    }
+                );
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.detail || "Request failed"
+                    );
+
+                }
+
+                console.log("Ride response:", data);
+
+                result.innerText =
+                    "Hello! Your ride has been booked successfully.";
+
+            }
+
+
+            catch (error) {
+
+                result.innerText =
+                    "Error: " + error.message;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
